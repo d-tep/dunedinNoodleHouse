@@ -13,7 +13,7 @@
             {
               "id": "kua-teaw",
               "name": "Chicken or Beef Noodle Soup",
-              "description": "Rice noodles in our special Cambodian broth with bean sprouts, and crispy garlic flakes.",
+              "description": "Rice noodles in Cambodian broth with bean sprouts and crispy garlic.",
               "prices": [
                 {
                   "label": "M",
@@ -28,7 +28,7 @@
               "popular_order": 1,
               "image": {
                 "src": "images/noodleSoup.jpg",
-                "alt": "Cambodian noodle soup Kua Teaw with rice noodles and crispy garlic in Dunedin"
+                "alt": "Beef kuy teaw with rice noodles and spring onions"
               }
             },
             {
@@ -212,7 +212,7 @@
             {
               "id": "laksa",
               "name": "Laksa",
-              "description": "Fragrant curry laksa served with rice noodles — warming, rich and full of flavour.",
+              "description": "Rice noodles in a fragrant coconut curry broth.",
               "prices": [
                 {
                   "label": "",
@@ -235,7 +235,7 @@
       "name": "Khmer Satay Dishes",
       "nav_label": "Satay Dishes",
       "mobile_label": "Satay",
-      "description": "Marinated with mild Cambodian spices, Peanut Sauce served with rice.",
+      "description": "Mild Cambodian spices and our peanut satay sauce.",
       "columns": [
         {
           "title": "",
@@ -243,7 +243,7 @@
             {
               "id": "chicken-satay",
               "name": "Chicken Satay",
-              "description": "Chicken marinated in mild Cambodian spices and topped with peanut satay sauce, served with rice and coleslaw.",
+              "description": "Mildly spiced chicken with peanut satay sauce, rice and coleslaw.",
               "prices": [
                 {
                   "label": "M",
@@ -258,13 +258,13 @@
               "popular_order": 2,
               "image": {
                 "src": "images/chickenSatay.jpg",
-                "alt": "Chicken satay with peanut sauce served with rice or noodles in Dunedin"
+                "alt": "Chicken satay with peanut sauce, rice and coleslaw"
               }
             },
             {
               "id": "meurs-satay-burger",
               "name": "Meurs Satay Burger",
-              "description": "A quick, tasty favourite — satay flavour with rich peanut sauce on a sesame seed bun.",
+              "description": "Satay and rich peanut sauce in a sesame bun.",
               "prices": [
                 {
                   "label": "",
@@ -281,7 +281,7 @@
             {
               "id": "beef-satay",
               "name": "Beef Satay",
-              "description": "Tender beef marinated in mild Cambodian spices and topped with peanut satay sauce, served with rice and coleslaw.",
+              "description": "Marinated beef with peanut satay sauce, rice and coleslaw.",
               "prices": [
                 {
                   "label": "M",
@@ -297,7 +297,7 @@
             {
               "id": "garlic-chicken-satay",
               "name": "Garlic Chicken Satay",
-              "description": "Garlic-forward chicken marinated in mild Cambodian spices and topped with peanut satay sauce, served with rice.",
+              "description": "Chicken marinated in garlic and mild Cambodian spices with peanut satay sauce and rice.",
               "prices": [
                 {
                   "label": "M",
@@ -350,7 +350,7 @@
             {
               "id": "tofu-vegetable-satay",
               "name": "Tofu & Vegetable Satay",
-              "description": "Tofu and mixed vegetables in a mild satay spices with peanut sauce, served on rice.",
+              "description": "Tofu and mixed vegetables with mild satay spices and peanut sauce, served on rice.",
               "prices": [
                 {
                   "label": "M",
@@ -386,7 +386,7 @@
       "name": "Fried Noodles",
       "nav_label": "Fried Noodles",
       "mobile_label": "Fried Noodles",
-      "description": "Chow Mein | Kuy Teaw Cha | Stir-fried noodles cooked fresh to order with vegetables and house sauces.",
+      "description": "Chow mein, kuy teaw cha and other stir-fried noodles with vegetables and house sauces.",
       "columns": [
         {
           "title": "",
@@ -469,7 +469,7 @@
                   "amount": "17.00"
                 }
               ],
-              "spice": "Hot Spicy",
+              "spice": "Hot & spicy",
               "rating": "100% (4)"
             },
             {
@@ -592,7 +592,7 @@
                   "amount": "17.00"
                 }
               ],
-              "spice": "Hot Spicy",
+              "spice": "Hot & spicy",
               "rating": "75% (12)"
             },
             {
@@ -609,7 +609,7 @@
                   "amount": "18.00"
                 }
               ],
-              "spice": "Hot Spicy",
+              "spice": "Hot & spicy",
               "rating": "100% (5)"
             },
             {
@@ -626,7 +626,7 @@
                   "amount": "18.00"
                 }
               ],
-              "spice": "Hot Spicy",
+              "spice": "Hot & spicy",
               "rating": "87% (8)"
             },
             {
@@ -643,7 +643,7 @@
                   "amount": "17.00"
                 }
               ],
-              "spice": "Hot Spicy",
+              "spice": "Hot & spicy",
               "rating": "81% (11)"
             },
             {
@@ -660,7 +660,7 @@
                   "amount": "17.00"
                 }
               ],
-              "spice": "Hot Spicy"
+              "spice": "Hot & spicy"
             },
             {
               "id": "hot-spicy-beef-noodle",
@@ -676,7 +676,7 @@
                   "amount": "17.00"
                 }
               ],
-              "spice": "Hot Spicy",
+              "spice": "Hot & spicy",
               "rating": "90% (10)"
             },
             {
@@ -693,7 +693,7 @@
                   "amount": "17.00"
                 }
               ],
-              "spice": "Hot Spicy",
+              "spice": "Hot & spicy",
               "rating": "75% (8)"
             }
           ]
@@ -705,7 +705,7 @@
       "name": "Rice Dishes",
       "nav_label": "Rice Dishes",
       "mobile_label": "Rice",
-      "description": "Hearty rice dishes cooked fresh — from classic stir-fry to fried rice favourites.",
+      "description": "Choose a stir-fry with steamed rice or one of our fried rice dishes.",
       "columns": [
         {
           "title": "",
@@ -1100,9 +1100,9 @@
     },
     {
       "id": "sides",
-      "name": "Extras & Side Dishes",
-      "nav_label": "Sides",
-      "mobile_label": "Sides",
+      "name": "Sides & Drinks",
+      "nav_label": "Sides & Drinks",
+      "mobile_label": "Sides & Drinks",
       "description": "",
       "columns": [
         {
@@ -1111,7 +1111,7 @@
             {
               "id": "fried-dumplings",
               "name": "Fried Dumplings",
-              "description": "Six Piece Crispy golden dumplings — perfect as a share plate or side.",
+              "description": "Six crispy golden dumplings.",
               "prices": [
                 {
                   "label": "",
@@ -1147,7 +1147,7 @@
             {
               "id": "single-chicken-satay-kebab",
               "name": "Single Chicken Satay Kebab",
-              "description": "Satay Meat on a skwewer",
+              "description": "Chicken satay on a skewer.",
               "prices": [
                 {
                   "label": "",
@@ -1159,7 +1159,7 @@
             {
               "id": "large-vegetarian-spring-rolls",
               "name": "Large Vegetarian Spring Rolls",
-              "description": "3 x large vege spring rolls",
+              "description": "Three large vegetarian spring rolls.",
               "prices": [
                 {
                   "label": "",
@@ -1171,7 +1171,7 @@
             {
               "id": "large-curry-rice-rolls",
               "name": "Large Curry Rice Rolls",
-              "description": "3 x curry rice rolls",
+              "description": "Three curry rice rolls.",
               "prices": [
                 {
                   "label": "",
@@ -1207,7 +1207,7 @@
             {
               "id": "cashew-nuts",
               "name": "Cashew Nuts",
-              "description": "Crunchy and flavorful nuts.",
+              "description": "Crunchy cashews.",
               "prices": [
                 {
                   "label": "",
@@ -1218,11 +1218,11 @@
           ]
         },
         {
-          "title": "Beverages",
+          "title": "Drinks",
           "items": [
             {
               "id": "can-of-coke-zero-sugar",
-              "name": "Can of Coke ZERO SUGAR",
+              "name": "Can of Coke Zero Sugar",
               "description": "",
               "prices": [
                 {

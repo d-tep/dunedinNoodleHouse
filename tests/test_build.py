@@ -134,7 +134,10 @@ class MenuBuildTests(unittest.TestCase):
         featured = sorted((i for i in self.items if "popular_order" in i),
                           key=lambda i: i["popular_order"])
         self.assertEqual(ids, [item["id"] for item in featured])
-        self.assertIn("<span>L $14.00 &bull; 98% (84)</span>", page)
+        card = page.split('id="item-kua-teaw-popular">')[1].split('class="menu-item"')[0]
+        self.assertIn('<abbr title="Medium">M</abbr> $12.00', card)
+        self.assertIn('<abbr title="Large">L</abbr> $14.00', card)
+        self.assertIn('98% (84)', card)
         self.assertIn('id="item-laksa"', page)
         self.assertIn('id="item-laksa-popular"', page)
 
@@ -201,12 +204,45 @@ class MenuBuildTests(unittest.TestCase):
         self.assertNotIn('class="popular-carousel"', page)
         self.assertIn('id="item-kua-teaw"', page)
 
+    def test_photos_work_without_javascript_and_without_featured_status(self):
+        self.featured.pop("popular_order")
+        self.featured["image"]["src"] = "images/noodleSoup.jpg"
+        page = self.render()
+        self.assertIn('href="images/noodleSoup.jpg"', page)
+        self.assertIn('src="images/noodleSoup.jpg" alt="Test soup"', page)
+        self.assertNotIn('id="item-kua-teaw-popular"', page)
+
+    def test_orders_preserve_store_and_explain_price_difference(self):
+        page = self.render()
+        links = PageParser(page).links
+        order = "https://www.ubereats.com/store-browse-uuid/12c7e7f9-e074-5a16-b707-0b609034ba55"
+        self.assertEqual([link for link in links if "ubereats.com" in link], [order] * 3)
+        self.assertIn("In-store prices in NZD. Uber Eats prices differ.", page)
+        self.assertIn("tel:+6434792235", links)
+
+    def test_google_panel_requires_both_settings_and_keeps_maps_link(self):
+        for key, place in [("", ""), ("browser-key", ""), ("", "place-id")]:
+            with self.subTest(key=key, place=place):
+                page = build.render_page(self.template, self.menu, maps_key=key, place_id=place)
+                self.assertNotIn("gmp-place-details", page)
+                self.assertNotIn("browser-key", page)
+                self.assertIn("www.google.com/maps/search/", page)
+        page = build.render_page(self.template, self.menu, maps_key='key"123', place_id="place-id")
+        self.assertIn('data-key="key&quot;123"', page)
+        self.assertIn('place="place-id"', page)
+        for element in ("media", "reviews", "attribution"):
+            self.assertIn("<gmp-place-" + element, page)
+        self.assertIn("View on Google Maps", page)
+        self.assertIn("https://policies.google.com/privacy", page)
+        self.assertNotIn("maps.googleapis.com", page)
+
     def test_optional_fields_can_be_omitted(self):
         self.featured.pop("description")
         self.featured.pop("rating")
         page = self.render()
         self.assertIn('id="item-kua-teaw-popular"', page)
-        self.assertIn('<span>L $14.00</span>', page)
+        self.assertIn('<abbr title="Large">L</abbr> $14.00', page)
+        self.assertNotIn('class="rating"', page)
 
     def test_spice_stays_emphasized(self):
         page = self.render()
@@ -280,6 +316,11 @@ class MenuBuildTests(unittest.TestCase):
                              (build.ROOT / "CNAME").read_bytes())
             self.assertTrue((destination / "images" / "logo.jpg").is_file())
             self.assertTrue((destination / "404.html").is_file())
+            css = (destination / "style.css").read_text()
+            for path in re.findall(r"url\(([^)]+)\)", css):
+                self.assertTrue((destination / path).is_file(), path)
+            banner = destination / "images" / "noodle-house.jpg"
+            self.assertLessEqual(banner.stat().st_size, 300 * 1024)
             page = (destination / "index.html").read_text(encoding="utf-8")
             parsed = PageParser(page)
             self.assertIn("menu", parsed.ids)

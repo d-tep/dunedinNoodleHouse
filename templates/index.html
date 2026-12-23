@@ -21,34 +21,36 @@
     <meta property="og:title"
         content="Dunedin Noodle House | Cambodian Noodle Soup, Satay & Fried Noodles">
     <meta property="og:description"
-        content="Authentic Cambodian flavours at 16 Hanover Street, Dunedin. Kua Teaw noodle soup, satay, laksa, fried noodles and rice dishes.">
+        content="Authentic Cambodian flavours at 16 Hanover Street, Dunedin. Kuy Teaw noodle soup, satay, laksa, fried noodles and rice dishes.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dunedinnoodlehouse.online/">
-    <meta property="og:image" content="https://dunedinnoodlehouse.online/images/logo.jpg">
-    <meta property="og:image:alt" content="Dunedin Noodle House logo">
+    <meta property="og:image" content="https://dunedinnoodlehouse.online/images/noodleSoup.jpg">
+    <meta property="og:image:alt" content="Beef noodle soup at Dunedin Noodle House">
     <meta property="og:locale" content="en_NZ">
     <meta property="og:site_name" content="Dunedin Noodle House">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://dunedinnoodlehouse.online/images/logo.jpg">
-    <meta name="twitter:image:alt" content="Dunedin Noodle House logo">
+    <meta name="twitter:image" content="https://dunedinnoodlehouse.online/images/noodleSoup.jpg">
+    <meta name="twitter:image:alt" content="Beef noodle soup at Dunedin Noodle House">
     <meta name="twitter:title"
         content="Dunedin Noodle House | Cambodian Noodle Soup & Satay">
     <meta name="twitter:description"
-        content="Cambodian noodle soup (Kua Teaw), satay, laksa and fried noodles in Dunedin. 16 Hanover Street.">
+        content="Cambodian noodle soup (Kuy Teaw), satay, laksa and fried noodles in Dunedin. 16 Hanover Street.">
 
     <!-- Local / geo -->
     <meta name="geo.region" content="NZ-OTA">
     <meta name="geo.placename" content="Dunedin">
     <meta name="geo.position" content="-45.8738;170.5036">
     <meta name="ICBM" content="-45.8738, 170.5036">
-    <link rel="shortcut icon" href="/images/favicon.png">
-    <link rel="icon" type="image/png" href="/images/favicon.png">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <meta name="theme-color" content="#fffaf2">
+    <link rel="preload" as="image" href="images/noodle-house.jpg">
+    <link rel="preload" as="font" href="fonts/fraunces.woff2" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 
-<body>
+<body id="top">
     <!-- SVG Sprite: define icons once -->
     <svg xmlns="http://www.w3.org/2000/svg" style="display:none;">
         <!-- Facebook icon -->
@@ -68,119 +70,119 @@
                 </g>
             </g>
         </symbol>
+        <symbol id="phone" viewBox="0 0 24 24"><path d="M6.8 2.8H4.5a2 2 0 0 0-2 2c.6 8.9 7.8 16.1 16.7 16.7a2 2 0 0 0 2-2v-2.3a2 2 0 0 0-1.4-1.9l-3.3-1.1a2 2 0 0 0-2 .5l-1.3 1.2a17 17 0 0 1-5.1-5.1l1.2-1.3a2 2 0 0 0 .5-2L8.7 4.2a2 2 0 0 0-1.9-1.4Z"/></symbol>
+        <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+        <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l4 2.5"/></symbol>
+        <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+        <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+        <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+        <symbol id="like" viewBox="0 0 24 24"><path d="M3 10h4v11H3zM7 10l4-5 1-3c3 0 3.5 3.3 2 7h5a2.5 2.5 0 0 1 2.4 3l-1.6 7A2.5 2.5 0 0 1 17 21H7"/></symbol>
+        <symbol id="flame" viewBox="0 0 24 24"><path d="M12 22a8 8 0 0 1-8-8c0-3 1-5 3-7 0 2 1 3 2 3 2-2 3-5 2-8 5 2 7 6 6 9 1 0 2-1 2-2 4 7-1 13-7 13Z"/><path d="M12 22c-4 0-4.5-4.5 0-9 0 2 3 3 3 6 0 1.5-1 3-3 3Z"/></symbol>
+        <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
     </svg>
-
-    <header class="hero">
-        <div class="hero-bar container">
-            <div class="hero-center">
-                <img src="images/logo.jpg" alt="Dunedin Noodle House Cambodian Restaurant in Dunedin"
-                    class="logo" width="960" height="960">
+    <a class="skip" href="#menu">Skip to menu</a>
+    <header class="masthead">
+        <div class="container">
+            <h1><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><img src="images/logo.jpg" alt="Noodle bowl logo" class="logo" width="960" height="960"></span>Dunedin Noodle House</a></h1>
+            <nav class="main-nav" aria-label="Main">
+                <a href="#menu">Menu</a>
+                <a href="#contact">Visit us</a>
+                <a href="<!-- MAP_LINK -->" data-reviews target="_blank" rel="noopener">Reviews<svg class="icon"><use href="#external"/></svg></a>
+            </nav>
+            <div class="actions">
+                <a class="call" href="tel:+6434792235"><svg class="icon"><use href="#phone"/></svg><span>(03) 479 2235</span></a>
+                <a class="button" href="<!-- ORDER_LINK -->" target="_blank" rel="noopener" aria-describedby="pricing">Order on Uber Eats <svg class="icon"><use href="#external"/></svg></a>
             </div>
-
-            <div class="hero-center">
-
-                <h1>Dunedin Noodle House</h1>
-                <p class="subheader">A Taste of Cambodia</p>
-                <p style="margin-top:6px; font-size:0.95rem;">
-                    16 Hanover Street, Dunedin, New Zealand
-                </p>
-            </div>
-
-            <div class="hero-center">
-                <p class="phone-label">📞</p>
-                <p class="phone-number"><a href="tel:+6434792235">(03) 479 2235</a></p>
-                <p>Call for takeaway orders</p>
-
-            </div>
+            <details class="mobile-nav">
+                <summary aria-label="Site navigation"><svg class="icon" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></summary>
+                <nav aria-label="Main">
+                    <a href="#menu">Menu</a>
+                    <a href="#contact">Visit us</a>
+                    <a href="<!-- MAP_LINK -->" data-reviews target="_blank" rel="noopener">Google reviews &amp; photos <svg class="icon"><use href="#external"/></svg></a>
+                </nav>
+            </details>
         </div>
-
-        <div class="hero-cta">
-            <a href="https://www.ubereats.com/store-browse-uuid/12c7e7f9-e074-5a16-b707-0b609034ba55" target="_blank"
-                class="order-btn" rel="noopener">Order Online (Uber Eats)</a>
-
-        </div>
-
     </header>
-
-    <nav class="navbar">
-        <!-- MOBILE TOP BAR: hamburger + horizontal scroll nav -->
-        <div class="nav-mobile">
-            <button class="hamburger" id="hamburger" aria-label="Open menu">&#9776;</button>
-
-            <div class="nav-strip" aria-label="Quick menu sections">
-                <a href="#popular">Popular</a>
-                <!-- MENU_NAV_MOBILE -->
-                <a href="#contact">Contact</a>
-                <a class="nav-strip-order"
-                    href="https://www.ubereats.com/store-browse-uuid/12c7e7f9-e074-5a16-b707-0b609034ba55"
-                    target="_blank" rel="noopener">Order</a>
+    <div class="hero">
+        <div class="container">
+            <p class="eyebrow">Dine in <i></i> Takeaway <i></i> Delivery</p>
+            <p class="headline">A taste of <em>Cambodia</em></p>
+            <div class="location">
+                <a href="<!-- MAP_LINK -->" target="_blank" rel="noopener"><svg class="icon"><use href="#pin"/></svg>16 Hanover Street, Dunedin</a>
+                <p><svg class="icon"><use href="#clock"/></svg>Open daily 11am – 9pm</p>
             </div>
         </div>
-
-        <!-- DESKTOP / EXPANDED MENU (hamburger toggles this on mobile) -->
-        <div class="container" id="nav-links">
-            <a href="#popular">Most Popular</a>
-            <!-- MENU_NAV_DESKTOP -->
-            <a href="#contact">Contact</a>
-
-            <a id="navorderbutton"
-                href="https://www.ubereats.com/store-browse-uuid/12c7e7f9-e074-5a16-b707-0b609034ba55" target="_blank"
-                rel="noopener" class="nav-order-btn">Order Online</a>
-        </div>
-    </nav>
-
-    <section class="restaurant-intro">
-        <div class="container">
-            <h2 style="margin-bottom:12px;">Cambodian Noodle House in Dunedin</h2>
-            <p style="max-width:900px; margin:0 auto;">
-                Enjoy Cambodian noodle soup, satay, laksa and fried noodles at
-                <strong>16 Hanover Street</strong> in central Dunedin.
-                Dine in, call <a href="tel:+6434792235">(03) 479 2235</a> for takeaway,
-                or order through Uber Eats.
-            </p>
-        </div>
-    </section>
-
+    </div>
     <main id="menu">
-        <!-- MENU_CONTENT -->
+        <nav class="categories" aria-label="Menu categories">
+            <div class="container">
+                <details class="category-index">
+                    <summary aria-label="All menu sections"><svg class="icon" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg></summary>
+                    <div>
+                        <a href="#popular">Popular</a>
+                        <!-- MENU_NAV_MOBILE -->
+                    </div>
+                </details>
+                <div class="nav-strip">
+                    <a href="#popular"><svg class="icon"><use href="#flame"/></svg>Popular</a>
+                    <!-- MENU_NAV_DESKTOP -->
+                </div>
+                <div class="search" role="search" hidden>
+                    <button type="button" aria-label="Search menu" aria-controls="dish-search" aria-expanded="false"><svg class="icon"><use href="#search"/></svg></button>
+                    <svg class="icon"><use href="#search"/></svg>
+                    <input id="dish-search" type="search" aria-label="Search menu" placeholder="Search menu" autocomplete="off">
+                    <button type="button" aria-label="Clear search"><svg class="icon"><use href="#close"/></svg></button>
+                </div>
+            </div>
+        </nav>
+        <div class="container menu-content">
+            <div class="menu-start" id="popular">
+                <p id="pricing"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>In-store prices in NZD. Uber Eats prices differ.</p>
+                <p class="results" role="status"></p>
+                <!-- MENU_POPULAR -->
+            </div>
+            <!-- MENU_CONTENT -->
+        </div>
     </main>
-
-    <!-- CONTACT -->
-    <footer id="contact" class="footer">
+    <footer id="contact">
         <div class="container">
-            <h2>Dunedin Noodle House</h2>
-            <p><strong>Address:</strong> 16 Hanover Street, Dunedin, New Zealand</p>
-            <p><strong>Phone:</strong> <a href="tel:+6434792235">(03) 479 2235</a></p>
-            <p><strong>Opening Hours:</strong><br>Mon–Sun: 11:00am – 9:00pm</p>
-
-            <div class="footer-cta">
-                <a href="https://www.ubereats.com/store-browse-uuid/12c7e7f9-e074-5a16-b707-0b609034ba55"
-                    target="_blank" rel="noopener" class="order-btn">Order Online</a>
+            <div>
+                <h2>Visit us</h2>
+                <p>16 Hanover Street, Dunedin</p>
+                <p>Open daily 11am – 9pm</p>
+                <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Dunedin+Noodle+House+16+Hanover+Street+Dunedin+NZ" target="_blank" rel="noopener">Get directions <svg class="icon"><use href="#external"/></svg></a>
             </div>
-
-            <p>© 2025 Dunedin Noodle House</p>
-            <div class="social-icons">
-                <a href="https://www.facebook.com/DunedinNoodleHouse/" target="_blank" rel="noopener" aria-label="Facebook">
-                    <svg width="28" height="28" aria-hidden="true">
-                        <use href="#icon-facebook"></use>
-                    </svg>
-                </a>
-                <a href="https://www.instagram.com/dunedin_noodle_house/" target="_blank" rel="noopener" aria-label="Instagram">
-                    <svg width="28" height="28" aria-hidden="true">
-                        <use href="#icon-instagram"></use>
-                    </svg>
-                </a>
+            <div>
+                <h2>Takeaway &amp; delivery</h2>
+                <p>Call <a href="tel:+6434792235">(03) 479 2235</a> for pickup</p>
+                <p>Delivery prices differ from in-store prices.</p>
+                <a href="<!-- ORDER_LINK -->" target="_blank" rel="noopener">Order on Uber Eats <svg class="icon"><use href="#external"/></svg></a>
             </div>
-
+            <div>
+                <h2>Find us online</h2>
+                <a data-reviews href="<!-- MAP_LINK -->" target="_blank" rel="noopener">Google reviews &amp; photos <svg class="icon"><use href="#external"/></svg></a>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/DunedinNoodleHouse/" target="_blank" rel="noopener" aria-label="Facebook">
+                        <svg width="26" height="26" aria-hidden="true"><use href="#icon-facebook"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/dunedin_noodle_house/" target="_blank" rel="noopener" aria-label="Instagram">
+                        <svg width="26" height="26" aria-hidden="true"><use href="#icon-instagram"/></svg>
+                    </a>
+                </div>
+            </div>
+            <!-- GOOGLE_TERMS -->
+            <div class="copyright">© Dunedin Noodle House <a href="#top">Back to top ↑</a></div>
         </div>
     </footer>
-
-    <nav class="mobile-order-bar" aria-label="Quick ordering options">
-        <a class="mobile-call-btn" href="tel:+6434792235">Call to order</a>
-        <a class="mobile-ubereats-btn"
-            href="https://www.ubereats.com/store-browse-uuid/12c7e7f9-e074-5a16-b707-0b609034ba55"
-            target="_blank" rel="noopener">Order Uber Eats</a>
+    <nav class="mobile-order-bar" aria-label="Order options">
+        <a class="button" href="tel:+6434792235"><svg class="icon"><use href="#phone"/></svg>Call for pickup</a>
+        <a class="button" href="<!-- ORDER_LINK -->" target="_blank" rel="noopener" aria-describedby="pricing">Uber Eats <svg class="icon"><use href="#external"/></svg></a>
     </nav>
+    <dialog id="photo" aria-label="Dish photo">
+        <form method="dialog"><button aria-label="Close photo"><svg class="icon"><use href="#close"/></svg></button></form>
+        <figure></figure>
+    </dialog>
+    <!-- GOOGLE_PANEL -->
 
     <script type="application/ld+json">
 {
@@ -189,7 +191,7 @@
   "@id": "https://dunedinnoodlehouse.online/#restaurant",
   "name": "Dunedin Noodle House",
   "url": "https://dunedinnoodlehouse.online/",
-  "image": "https://dunedinnoodlehouse.online/images/logo.jpg",
+  "image": "https://dunedinnoodlehouse.online/images/noodleSoup.jpg",
   "sameAs": [
     "https://www.facebook.com/DunedinNoodleHouse/",
     "https://www.instagram.com/dunedin_noodle_house/"
@@ -227,11 +229,5 @@
   "hasMenu": <!-- MENU_SCHEMA -->
 }
     </script>
-    <button id="backToTop" aria-label="Back to top">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 15l6-6 6 6" />
-        </svg>
-    </button>
 </body>
-
 </html>
