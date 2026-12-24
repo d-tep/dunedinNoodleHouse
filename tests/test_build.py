@@ -212,6 +212,29 @@ class MenuBuildTests(unittest.TestCase):
         self.assertIn('src="images/noodleSoup.jpg" alt="Test soup"', page)
         self.assertNotIn('id="item-kua-teaw-popular"', page)
 
+    def test_illustrations_are_labelled_in_featured_and_full_menu(self):
+        self.featured["image"]["illustration"] = True
+        page = self.render()
+        self.assertEqual(page.count('class="art-label">Illustration'), 2)
+        self.assertEqual(page.count('aria-label="Enlarge illustration of Noodle Soup"'), 2)
+        self.featured["image"]["illustration"] = "false"
+        with self.assertRaisesRegex(ValueError, "illustration"):
+            self.render()
+
+    def test_customer_photos_link_to_reviews_only(self):
+        review = "https://www.google.com/maps/reviews/data=!4m8!1sexample"
+        for entry in (self.menu["sections"][0], self.items[1]):
+            entry["photo_review"] = review
+            page = self.render()
+            self.assertIn(f'href="{review}" target="_blank" rel="noopener"', page)
+            self.assertNotIn(f'src="{review}"', page)
+            for invalid in ("javascript:alert(1)", "https://www.google.com.invalid/maps/reviews/data=x",
+                            review + '" onclick="alert(1)', None):
+                entry["photo_review"] = invalid
+                with self.assertRaisesRegex(ValueError, "photo_review"):
+                    self.render()
+            del entry["photo_review"]
+
     def test_orders_preserve_store_and_explain_price_difference(self):
         page = self.render()
         links = PageParser(page).links

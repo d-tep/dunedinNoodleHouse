@@ -24,6 +24,15 @@ def text(value, context, allow_empty=False):
     require(allow_empty or bool(value.strip()), f"{context} cannot be empty")
 
 
+def validate_photo_review(entry, context):
+    # Use the public review permalink so Google keeps the photo and author together.
+    if "photo_review" in entry:
+        url = entry["photo_review"]
+        text(url, f"{context}.photo_review")
+        require(re.fullmatch(r"https://www\.google\.com/maps/reviews/data=[A-Za-z0-9!:_-]+", url),
+                f"{context}.photo_review must be a Google Maps review link")
+
+
 def validate_menu(menu):
     require(isinstance(menu, dict), "Menu must be an object")
     sections = menu.get("sections")
@@ -44,6 +53,7 @@ def validate_menu(menu):
         require(isinstance(section, dict), "Each section must be an object")
         unique_id(section.get("id"), "", "Section")
         context = f"Section {section['id']}"
+        validate_photo_review(section, context)
         for field in ("name", "nav_label", "mobile_label"):
             text(section.get(field), f"{context}.{field}")
         text(section.get("description", ""), f"{context}.description", allow_empty=True)
@@ -59,6 +69,7 @@ def validate_menu(menu):
                 require(isinstance(item, dict), f"{context}: item must be an object")
                 unique_id(item.get("id"), "item-", context)
                 item_context = f"{context}, item {item['id']}"
+                validate_photo_review(item, item_context)
                 text(item.get("name"), f"{item_context}.name")
                 for field in ("description", "rating", "spice"):
                     text(item.get(field, ""), f"{item_context}.{field}", allow_empty=True)
@@ -89,6 +100,8 @@ def validate_menu(menu):
                     require(isinstance(image, dict), f"{item_context}: image must be an object")
                     text(image.get("src"), f"{item_context}: image src")
                     text(image.get("alt"), f"{item_context}: image alt")
+                    require(isinstance(image.get("illustration", False), bool),
+                            f"{item_context}: illustration must be true or false")
                     path = Path(image["src"])
                     require(not path.is_absolute() and ".." not in path.parts
                             and path.parts[:1] == ("images",) and (ROOT / path).is_file(),
@@ -123,10 +136,21 @@ def render_image(item):
         return ""
     image = item["image"]
     src = escape(image["src"])
-    return f"""<a class="dish-photo" href="{src}" aria-label="Enlarge photo of {escape(item['name'])}">
+    kind = "illustration" if image.get("illustration") else "photo"
+    label = '<span class="art-label">Illustration</span>' if image.get("illustration") else ""
+    return f"""<a class="dish-photo" href="{src}" aria-label="Enlarge {kind} of {escape(item['name'])}">
         <img src="{src}" alt="{escape(image['alt'])}" loading="lazy" decoding="async">
+        {label}
         <svg class="icon"><use href="#expand"/></svg>
     </a>"""
+
+
+def photo_review_link(entry, label):
+    if not entry.get("photo_review"):
+        return ""
+    return (f'<a class="photo-review" href="{escape(entry["photo_review"])}" '
+            f'target="_blank" rel="noopener">{label} on Google Maps'
+            '<svg class="icon"><use href="#external"/></svg></a>')
 
 
 def description(item):
@@ -181,6 +205,7 @@ def render_sections(menu):
     <div class="item-info">
         <p class="item-name">{escape(item['name'])}</p>
         {description(item)}
+        {photo_review_link(item, "Customer photo")}
     </div>
     <div class="item-meta">
         {render_prices(item)}
@@ -194,6 +219,7 @@ def render_sections(menu):
         sections.append(f"""<section id="{section['id']}" class="menu-section">
     <h2>{escape(section['name'])}</h2>
     {desc}
+    {photo_review_link(section, "Customer photos")}
     <div class="two-column-menu">
 """ + "\n".join(columns) + "\n    </div>\n</section>")
     return "\n".join(sections)

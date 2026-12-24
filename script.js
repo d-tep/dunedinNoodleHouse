@@ -53,7 +53,8 @@ const input = search.querySelector('input');
 const statusLine = document.querySelector('.results');
 const dishes = [...document.querySelectorAll('.list-item')].map(row => ({
     row, text: [
-        row.querySelector('.item-info').textContent,
+        row.querySelector('.item-name').textContent,
+        row.querySelector('.item-desc')?.textContent,
         row.closest('.menu-column').querySelector('h3')?.textContent
             || row.closest('section').querySelector('h2').textContent
     ].join(' ').toLowerCase()
@@ -154,6 +155,7 @@ if (photo.showModal) {
         event.preventDefault();
         const caption = document.createElement('figcaption');
         caption.textContent = link.parentNode.querySelector('h3, .item-name').textContent;
+        if (link.querySelector('.art-label')) caption.textContent += ' (illustration)';
         photo.querySelector('figure').replaceChildren(link.querySelector('img').cloneNode(), caption);
         photo.showModal();
     }));
