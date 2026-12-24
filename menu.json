@@ -146,12 +146,7 @@
                 }
               ],
               "rating": "100% (7)",
-              "popular_order": 4,
-              "image": {
-                "src": "images/wonton-noodle-soup.jpg",
-                "alt": "Illustration of wontons and rice noodles in a clear broth with spring onions",
-                "illustration": true
-              }
+              "popular_order": 4
             },
             {
               "id": "satay-wonton-noodle-soup",

@@ -165,6 +165,13 @@ class MenuBuildTests(unittest.TestCase):
         self.assertIn('id="item-kua-teaw-popular"', page)
         self.assertEqual(page.count('class="carousel-dot"'), 1)
 
+    def test_featured_dish_renders_without_an_image(self):
+        self.featured.pop("image")
+        page = self.render()
+        card = page.split('id="item-kua-teaw-popular">')[1].split('class="menu-item"')[0]
+        self.assertIn("<h3>Noodle Soup</h3>", card)
+        self.assertNotIn('class="dish-photo"', card)
+
     def test_plain_text_is_escaped_in_html_and_json_script(self):
         value = 'A & B "</script><script>alert(1)</script>'
         self.featured["name"] = value
@@ -311,11 +318,6 @@ class MenuBuildTests(unittest.TestCase):
                 self.featured["popular_order"] = order
                 with self.assertRaisesRegex(ValueError, "popular_order"):
                     self.render()
-
-    def test_missing_popular_image_fails(self):
-        del self.featured["image"]
-        with self.assertRaisesRegex(ValueError, "need an image"):
-            self.render()
 
     def test_missing_or_external_images_fail(self):
         for src in ("images/missing.png", "../images/logo.jpg", "https://example.com/image.jpg", "."):

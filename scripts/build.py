@@ -94,7 +94,6 @@ def validate_menu(menu):
                     require(order not in popular_orders, f"Duplicate popular_order: {order}")
                     popular_orders.add(order)
                     unique_id(item["id"], "item-", item_context + " popular", suffix="-popular")
-                    require("image" in item, f"{item_context}: popular dishes need an image")
                 if "image" in item:
                     image = item["image"]
                     require(isinstance(image, dict), f"{item_context}: image must be an object")
