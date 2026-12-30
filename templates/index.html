@@ -25,6 +25,9 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dunedinnoodlehouse.online/">
     <meta property="og:image" content="https://dunedinnoodlehouse.online/images/noodleSoup.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="800">
     <meta property="og:image:alt" content="Beef noodle soup at Dunedin Noodle House">
     <meta property="og:locale" content="en_NZ">
     <meta property="og:site_name" content="Dunedin Noodle House">
@@ -43,9 +46,10 @@
     <meta name="geo.position" content="-45.8738;170.5036">
     <meta name="ICBM" content="-45.8738, 170.5036">
     <link rel="icon" type="image/png" href="images/favicon.png">
-    <meta name="theme-color" content="#fffaf2">
-    <link rel="preload" as="image" href="images/noodle-house.jpg">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="preload" as="image" href="images/noodle-house.jpg" fetchpriority="high">
     <link rel="preload" as="font" href="fonts/fraunces.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="fonts/fraunces-italic.woff2" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
@@ -78,6 +82,7 @@
         <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
         <symbol id="like" viewBox="0 0 24 24"><path d="M3 10h4v11H3zM7 10l4-5 1-3c3 0 3.5 3.3 2 7h5a2.5 2.5 0 0 1 2.4 3l-1.6 7A2.5 2.5 0 0 1 17 21H7"/></symbol>
         <symbol id="flame" viewBox="0 0 24 24"><path d="M12 22a8 8 0 0 1-8-8c0-3 1-5 3-7 0 2 1 3 2 3 2-2 3-5 2-8 5 2 7 6 6 9 1 0 2-1 2-2 4 7-1 13-7 13Z"/><path d="M12 22c-4 0-4.5-4.5 0-9 0 2 3 3 3 6 0 1.5-1 3-3 3Z"/></symbol>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
         <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
     </svg>
     <a class="skip" href="#menu">Skip to menu</a>
@@ -96,8 +101,9 @@
             <details class="mobile-nav">
                 <summary aria-label="Site navigation"><svg class="icon" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></summary>
                 <nav aria-label="Main">
-                    <a href="#menu">Menu</a>
-                    <a href="#contact">Visit us</a>
+                    <a href="#menu">Browse the menu</a>
+                    <a href="#contact">Visit us &amp; opening hours</a>
+                    <a href="<!-- MAP_LINK -->" target="_blank" rel="noopener">Get directions <svg class="icon"><use href="#external"/></svg></a>
                     <a href="<!-- MAP_LINK -->" data-reviews target="_blank" rel="noopener">Google reviews &amp; photos <svg class="icon"><use href="#external"/></svg></a>
                 </nav>
             </details>
@@ -105,15 +111,48 @@
     </header>
     <div class="hero">
         <div class="container">
+            <div class="hero-art" aria-hidden="true">
+                <!-- Follow the rim, spoon and chopsticks in the restaurant's banner photo. -->
+                <svg class="bowl" viewBox="810 0 1110 665">
+                    <clipPath id="bowl-outline">
+                        <path d="M1185 0H1249L1269 44C1420 34 1582 67 1679 120L1827 0H1918L1738 158
+                            C1782 196 1805 237 1804 281C1804 311 1795 337 1779 366
+                            C1701 518 1559 634 1326 634C1102 634 961 528 879 355
+                            Q856 315 857 280C857 178 1001 85 1200 50Z"/>
+                    </clipPath>
+                    <image href="images/noodle-house.jpg" width="1920" height="640" clip-path="url(#bowl-outline)"/>
+                </svg>
+                <svg class="seal" viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="59" fill="white"/>
+                    <circle cx="60" cy="60" r="55" fill="currentColor"/>
+                    <g fill="none" stroke="white">
+                        <circle cx="60" cy="60" r="51"/>
+                        <path id="seal-top" d="M20 61a40 40 0 1 1 80 0" stroke="none"/>
+                        <path id="seal-bottom" d="M14 60a46 46 0 0 0 92 0" stroke="none"/>
+                        <!-- Temple silhouette -->
+                        <g stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M26 79h68m-65-4h62m-59 0V64l5-4v-5h-1l4-4v-3l2-4 2 4v3l4 4h-1v5l5-2v-7l-2-1 4-5-1-1 4-5v-4l3-6 3 6v4l4 5-1 1 4 5-2 1v7l5 2v-5h-1l4-4v-3l2-4 2 4v3l4 4h-1v5l5 4v11"/>
+                            <path d="M31 65h18l11-9 11 9h18m-50 4v6m6-6v6m7-10v10m16-10v10m7-6v6m6-6v6m-24 0v-7l3-3 3 3v7M56 51h8"/>
+                        </g>
+                    </g>
+                    <g fill="white" text-anchor="middle">
+                        <text><textPath href="#seal-top" startOffset="50%">DUNEDIN</textPath></text>
+                        <text><textPath href="#seal-bottom" startOffset="50%">NEW ZEALAND</textPath></text>
+                        <path d="m17 51 1.6 3.4 3.8.5-2.7 2.6.6 3.8-3.3-1.8-3.3 1.8.6-3.8-2.7-2.6 3.8-.5zm86 0 1.6 3.4 3.8.5-2.7 2.6.6 3.8-3.3-1.8-3.3 1.8.6-3.8-2.7-2.6 3.8-.5z"/>
+                    </g>
+                </svg>
+            </div>
             <p class="eyebrow">Dine in <i></i> Takeaway <i></i> Delivery</p>
-            <p class="headline">A taste of <em>Cambodia</em></p>
+            <p class="headline">A taste of <em>Cambodia<svg aria-hidden="true" viewBox="0 0 420 25">
+                <path d="M3 20C74 2 302 -10 405 13Q424 19 406 18C301 7 105 12 8 25Q-3 26 3 20"/>
+            </svg></em></p>
             <div class="location">
                 <a href="<!-- MAP_LINK -->" target="_blank" rel="noopener"><svg class="icon"><use href="#pin"/></svg>16 Hanover Street, Dunedin</a>
                 <p><svg class="icon"><use href="#clock"/></svg>Open daily 11am – 9pm</p>
             </div>
         </div>
     </div>
-    <main id="menu">
+    <main id="menu" aria-label="Cambodian food and drinks menu">
         <nav class="categories" aria-label="Menu categories">
             <div class="container">
                 <details class="category-index">
@@ -130,7 +169,7 @@
                 <div class="search" role="search" hidden>
                     <button type="button" aria-label="Search menu" aria-controls="dish-search" aria-expanded="false"><svg class="icon"><use href="#search"/></svg></button>
                     <svg class="icon"><use href="#search"/></svg>
-                    <input id="dish-search" type="search" aria-label="Search menu" placeholder="Search menu" autocomplete="off">
+                    <input id="dish-search" type="search" aria-label="Search menu" placeholder="Search menu" autocomplete="off" enterkeyhint="search">
                     <button type="button" aria-label="Clear search"><svg class="icon"><use href="#close"/></svg></button>
                 </div>
             </div>
@@ -190,6 +229,10 @@
   "@type": "Restaurant",
   "@id": "https://dunedinnoodlehouse.online/#restaurant",
   "name": "Dunedin Noodle House",
+  "description": "Cambodian restaurant on Hanover Street in Dunedin serving kuy teaw noodle soup, satay, laksa, fried noodles and rice dishes for dine-in, takeaway and delivery.",
+  "logo": "https://dunedinnoodlehouse.online/images/logo.jpg",
+  "hasMap": <!-- MAP_SCHEMA -->,
+  "currenciesAccepted": "NZD",
   "url": "https://dunedinnoodlehouse.online/",
   "image": "https://dunedinnoodlehouse.online/images/noodleSoup.jpg",
   "sameAs": [

@@ -28,6 +28,7 @@
               "popular_order": 1,
               "image": {
                 "src": "images/noodleSoup.jpg",
+                "preview": "images/noodleSoup-640.jpg",
                 "alt": "Beef kuy teaw with rice noodles and spring onions"
               }
             },
@@ -224,6 +225,7 @@
               "popular_order": 3,
               "image": {
                 "src": "images/laksaCurry.jpg",
+                "preview": "images/laksaCurry-640.jpg",
                 "alt": "Laksa curry with rice noodles and coconut broth at Dunedin Noodle House"
               }
             }
@@ -259,6 +261,7 @@
               "popular_order": 2,
               "image": {
                 "src": "images/chickenSatay.jpg",
+                "preview": "images/chickenSatay-640.jpg",
                 "alt": "Chicken satay with peanut sauce, rice and coleslaw"
               }
             },
@@ -275,6 +278,7 @@
               "rating": "96% (76)",
               "image": {
                 "src": "images/satayBurger.jpg",
+                "preview": "images/satayBurger-640.jpg",
                 "alt": "Meurs satay burger with peanut satay sauce on a sesame bun in Dunedin"
               }
             },

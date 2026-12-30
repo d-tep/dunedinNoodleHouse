@@ -90,7 +90,11 @@ function clearSearch() {
 search.querySelector('button').addEventListener('click', event => {
     search.classList.add('expanded');
     event.currentTarget.setAttribute('aria-expanded', 'true');
-    input.focus();
+    menu.scrollIntoView();
+    input.focus({ preventScroll: true });
+});
+input.addEventListener('keydown', event => {
+    if (event.key === 'Enter') input.blur();
 });
 input.addEventListener('input', () => {
     filterDishes();
@@ -128,24 +132,35 @@ window.addEventListener('hashchange', () => {
 if (popular) {
     const track = popular.querySelector('.carousel-track');
     const controls = popular.querySelector('.carousel-controls');
+    const arrows = popular.querySelector('.carousel-arrows');
+    const [previous, next] = arrows.children;
     const dots = [...controls.children];
     const slides = [...track.children];
-    function updateDots() {
-        controls.hidden = slides.length < 2 || track.scrollWidth <= track.clientWidth;
+    function updateControls() {
+        arrows.hidden = controls.hidden = slides.length < 2 || track.scrollWidth <= track.clientWidth;
         if (controls.hidden) return;
+        previous.disabled = track.scrollLeft <= 1;
+        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
         const step = slides[1].offsetLeft - slides[0].offsetLeft;
-        const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
-        const index = atEnd ? slides.length - 1 : Math.round(track.scrollLeft / step);
+        const index = next.disabled ? slides.length - 1 : Math.round(track.scrollLeft / step);
         dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
     }
-    dots.forEach((dot, index) => dot.addEventListener('click', () => {
+    function showSlide(index) {
+        if (!slides[index]) return;
         track.scrollTo({
             left: slides[index].offsetLeft - slides[0].offsetLeft,
             behavior: reducedMotion.matches ? 'instant' : 'smooth'
         });
-    }));
-    track.addEventListener('scroll', updateDots, { passive: true });
-    new ResizeObserver(updateDots).observe(track);
+    }
+    dots.forEach((dot, index) => dot.addEventListener('click', () => showSlide(index)));
+    for (const [button, step] of [[previous, -1], [next, 1]]) {
+        button.addEventListener('click', () => {
+            const width = slides[1].offsetLeft - slides[0].offsetLeft;
+            showSlide(Math.round(track.scrollLeft / width) + step);
+        });
+    }
+    track.addEventListener('scroll', updateControls, { passive: true });
+    new ResizeObserver(updateControls).observe(track);
 }
 
 const photo = document.getElementById('photo');
@@ -156,7 +171,10 @@ if (photo.showModal) {
         const caption = document.createElement('figcaption');
         caption.textContent = link.parentNode.querySelector('h3, .item-name').textContent;
         if (link.querySelector('.art-label')) caption.textContent += ' (illustration)';
-        photo.querySelector('figure').replaceChildren(link.querySelector('img').cloneNode(), caption);
+        const image = link.querySelector('img').cloneNode();
+        image.loading = 'eager';
+        image.src = link.href;
+        photo.querySelector('figure').replaceChildren(image, caption);
         photo.showModal();
     }));
 }

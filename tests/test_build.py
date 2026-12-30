@@ -219,6 +219,18 @@ class MenuBuildTests(unittest.TestCase):
         self.assertIn('src="images/noodleSoup.jpg" alt="Test soup"', page)
         self.assertNotIn('id="item-kua-teaw-popular"', page)
 
+    def test_small_previews_link_to_full_images_and_keep_schema_image(self):
+        image = self.featured["image"]
+        image.update(src="images/noodleSoup.jpg", preview="images/noodleSoup-640.jpg")
+        page = self.render()
+        self.assertEqual(page.count('src="images/noodleSoup-640.jpg"'), 2)
+        self.assertEqual(page.count('href="images/noodleSoup.jpg"'), 2)
+        entry = self.schema(page)["hasMenuSection"][0]["hasMenuItem"][0]
+        self.assertEqual(entry["image"], "https://dunedinnoodlehouse.online/images/noodleSoup.jpg")
+        image["preview"] = "images/missing.jpg"
+        with self.assertRaisesRegex(ValueError, "image preview"):
+            self.render()
+
     def test_illustrations_are_labelled_in_featured_and_full_menu(self):
         self.featured["image"]["illustration"] = True
         page = self.render()

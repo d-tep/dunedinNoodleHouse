@@ -39,7 +39,8 @@ def validate_menu(menu):
     require(isinstance(sections, list) and sections, "Menu needs sections")
     ids = {"menu", "popular", "contact", "top", "dish-search", "pricing", "reviews",
            "photo", "restaurant", "icon-facebook", "icon-instagram", "phone", "pin",
-           "clock", "external", "search", "close", "like", "flame", "expand"}
+           "clock", "external", "search", "close", "like", "flame", "expand",
+           "arrow", "bowl-outline", "seal-top", "seal-bottom"}
     popular_orders = set()
 
     def unique_id(value, prefix, context, suffix=""):
@@ -97,14 +98,17 @@ def validate_menu(menu):
                 if "image" in item:
                     image = item["image"]
                     require(isinstance(image, dict), f"{item_context}: image must be an object")
-                    text(image.get("src"), f"{item_context}: image src")
                     text(image.get("alt"), f"{item_context}: image alt")
                     require(isinstance(image.get("illustration", False), bool),
                             f"{item_context}: illustration must be true or false")
-                    path = Path(image["src"])
-                    require(not path.is_absolute() and ".." not in path.parts
-                            and path.parts[:1] == ("images",) and (ROOT / path).is_file(),
-                            f"{item_context}: image must be an existing file inside images/")
+                    for field in ("src", "preview"):
+                        if field == "preview" and field not in image:
+                            continue
+                        text(image.get(field), f"{item_context}: image {field}")
+                        path = Path(image[field])
+                        require(not path.is_absolute() and ".." not in path.parts
+                                and path.parts[:1] == ("images",) and (ROOT / path).is_file(),
+                                f"{item_context}: image {field} must be an existing file inside images/")
 
 
 def menu_items(menu):
@@ -135,10 +139,11 @@ def render_image(item):
         return ""
     image = item["image"]
     src = escape(image["src"])
+    preview = escape(image.get("preview", image["src"]))
     kind = "illustration" if image.get("illustration") else "photo"
     label = '<span class="art-label">Illustration</span>' if image.get("illustration") else ""
     return f"""<a class="dish-photo" href="{src}" aria-label="Enlarge {kind} of {escape(item['name'])}">
-        <img src="{src}" alt="{escape(image['alt'])}" loading="lazy" decoding="async">
+        <img src="{preview}" alt="{escape(image['alt'])}" loading="lazy" decoding="async">
         {label}
         <svg class="icon"><use href="#expand"/></svg>
     </a>"""
@@ -178,9 +183,11 @@ def render_popular(items):
     if not cards:
         return ""
     return """<section class="popular-carousel">
-    <h2>House favourites<svg viewBox="0 0 36 36" class="rays">
-        <path d="M3 17Q7 -4 11 2T3 17 M11 21Q28 1 29 9Q30 12 11 21 M15 28Q36 21 34 28T15 28"/>
-    </svg></h2>
+    <h2>House favourites</h2>
+    <div class="carousel-arrows" hidden>
+        <button type="button" aria-label="Previous favourite"><svg class="icon"><use href="#arrow"/></svg></button>
+        <button type="button" aria-label="Next favourite"><svg class="icon"><use href="#arrow"/></svg></button>
+    </div>
     <div class="menu-grid carousel-track">
 """ + "\n".join(cards) + """
     </div>
@@ -255,19 +262,25 @@ GOOGLE_TERMS = """<div class="policies">
 
 
 def menu_schema(menu):
+    base = "https://dunedinnoodlehouse.online/"
     return {
         "@type": "Menu",
-        "@id": "https://dunedinnoodlehouse.online/#menu",
+        "@id": base + "#menu",
         "name": "Dunedin Noodle House Menu",
-        "url": "https://dunedinnoodlehouse.online/#menu",
+        "url": base + "#menu",
+        "inLanguage": "en-NZ",
         "hasMenuSection": [
             {
                 "@type": "MenuSection",
                 "name": section["name"],
+                "url": base + "#" + section["id"],
                 "hasMenuItem": [
                     {
                         "@type": "MenuItem",
                         "name": item["name"],
+                        "url": base + "#item-" + item["id"],
+                        **({"image": base + item["image"]["src"]}
+                           if "image" in item and not item["image"].get("illustration") else {}),
                         "description": " ".join(filter(None, [
                             item.get("description", ""), item.get("spice", "")
                         ])),
@@ -294,18 +307,20 @@ def render_page(template, menu, *, maps_key="", place_id=""):
     items = menu_items(menu)
     popular = render_popular(items)
     order_url = "https://www.ubereats.com/store-browse-uuid/12c7e7f9-e074-5a16-b707-0b609034ba55"
-    map_url = ("https://www.google.com/maps/search/?api=1&amp;query="
+    map_url = ("https://www.google.com/maps/search/?api=1&query="
                "Dunedin+Noodle+House+16+Hanover+Street+Dunedin+NZ"
-               "&amp;query_place_id=ChIJV-sji3KsLqgR1MDhgVc76kY")
+               "&query_place_id=ChIJV-sji3KsLqgR1MDhgVc76kY")
     panel = google_panel(maps_key, place_id)
     template = template.replace("<!-- GOOGLE_PANEL -->", panel)
     template = template.replace("<!-- GOOGLE_TERMS -->", GOOGLE_TERMS if panel else "")
-    template = template.replace("<!-- MAP_LINK -->", map_url).replace("<!-- ORDER_LINK -->", order_url)
+    template = template.replace("<!-- MAP_LINK -->", escape(map_url))
+    template = template.replace("<!-- MAP_SCHEMA -->", json.dumps(map_url))
+    template = template.replace("<!-- ORDER_LINK -->", order_url)
     replacements = {
         "<!-- MENU_POPULAR -->": popular,
         "<!-- MENU_CONTENT -->": render_sections(menu),
         "<!-- MENU_SCHEMA -->": json.dumps(menu_schema(menu), ensure_ascii=False,
-                                          indent=2).replace("<", "\\u003c"),
+                                          separators=(",", ":")).replace("<", "\\u003c"),
     }
     for mode, field in (("MOBILE", "mobile_label"), ("DESKTOP", "nav_label")):
         links = [f'<a href="#{section["id"]}">{escape(section[field])}</a>'

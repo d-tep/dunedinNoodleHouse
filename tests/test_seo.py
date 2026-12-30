@@ -96,6 +96,19 @@ class SEOTests(unittest.TestCase):
         for url in self.schema["sameAs"]:
             self.assertIn(url, links)
 
+    def test_map_logo_and_dish_links_match_visible_content(self):
+        links = {a.get("href") for a in self.page.elements("a")}
+        base = self.schema["url"]
+        self.assertIn(self.schema["hasMap"], links)
+        self.assertIn(self.schema["logo"], {base + img["src"] for img in self.page.elements("img")})
+        targets = {base + "#" + attrs["id"] for _, attrs in self.page.tags if "id" in attrs}
+        for section in self.schema["hasMenu"]["hasMenuSection"]:
+            self.assertIn(section["url"], targets)
+            for dish in section["hasMenuItem"]:
+                self.assertIn(dish["url"], targets)
+                if "image" in dish:
+                    self.assertIn(dish["image"], {base + link for link in links})
+
     def test_new_tab_links_explicitly_isolate_opener(self):
         for attrs in self.page.elements("a"):
             if attrs.get("target") == "_blank":
