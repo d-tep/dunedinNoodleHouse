@@ -65,7 +65,8 @@ const menu = document.getElementById('menu');
 search.hidden = false;
 
 function filterDishes() {
-    const query = input.value.trim().toLowerCase();
+    // Keep search local and literal, including pasted text and restored input.
+    const query = input.value.slice(0, input.maxLength).trim().toLowerCase();
     const words = query.split(/\s+/);
     let count = 0;
     for (const { row, text } of dishes) {

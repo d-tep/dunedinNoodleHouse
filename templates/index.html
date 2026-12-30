@@ -3,6 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="<!-- CONTENT_POLICY -->">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Dunedin Noodle House | Cambodian Menu & Takeaway</title>
@@ -56,7 +58,7 @@
 
 <body id="top">
     <!-- SVG Sprite: define icons once -->
-    <svg xmlns="http://www.w3.org/2000/svg" style="display:none;">
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
         <!-- Facebook icon -->
         <symbol id="icon-facebook" viewBox="0 0 24 24">
             <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"
@@ -169,7 +171,8 @@
                 <div class="search" role="search" hidden>
                     <button type="button" aria-label="Search menu" aria-controls="dish-search" aria-expanded="false"><svg class="icon"><use href="#search"/></svg></button>
                     <svg class="icon"><use href="#search"/></svg>
-                    <input id="dish-search" type="search" aria-label="Search menu" placeholder="Search menu" autocomplete="off" enterkeyhint="search">
+                    <input id="dish-search" type="search" aria-label="Search menu" placeholder="Search menu" maxlength="120"
+                        autocomplete="off" spellcheck="false" enterkeyhint="search">
                     <button type="button" aria-label="Clear search"><svg class="icon"><use href="#close"/></svg></button>
                 </div>
             </div>

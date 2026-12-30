@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "_site"
 ID_PATTERN = re.compile(r"[a-z][a-z0-9-]*")
 PRICE_PATTERN = re.compile(r"(?:0|[1-9][0-9]*)\.[0-9]{2}")
+IMAGE_PATH = re.compile(r"images/(?:[\w-]+/)*[\w-][\w .-]*\.(?:jpe?g|png|webp|avif|gif)", re.I)
+CONTROL_CHARS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]")
 
 
 def require(condition, message):
@@ -22,6 +24,21 @@ def require(condition, message):
 def text(value, context, allow_empty=False):
     require(isinstance(value, str), f"{context} must be text")
     require(allow_empty or bool(value.strip()), f"{context} cannot be empty")
+    require(not CONTROL_CHARS.search(value), f"{context} contains unsupported control characters")
+
+
+def unique_fields(pairs):
+    # Reject ambiguous menu edits, including two amounts for the same price.
+    result = {}
+    for key, value in pairs:
+        require(key not in result, f"Duplicate JSON field: {key!r}")
+        result[key] = value
+    return result
+
+
+def regular_file(path):
+    # Reject symlinks in both the file and its parent directories.
+    return path.is_file() and path.resolve() == path
 
 
 def validate_photo_review(entry, context):
@@ -105,10 +122,10 @@ def validate_menu(menu):
                         if field == "preview" and field not in image:
                             continue
                         text(image.get(field), f"{item_context}: image {field}")
-                        path = Path(image[field])
-                        require(not path.is_absolute() and ".." not in path.parts
-                                and path.parts[:1] == ("images",) and (ROOT / path).is_file(),
-                                f"{item_context}: image {field} must be an existing file inside images/")
+                        path = image[field]
+                        require(IMAGE_PATH.fullmatch(path) and regular_file(ROOT / path),
+                                f"{item_context}: image {field} must be an existing file inside images/"
+                                " with a supported raster image extension")
 
 
 def menu_items(menu):
@@ -302,6 +319,21 @@ def menu_schema(menu):
     }
 
 
+def content_policy(enable_reviews):
+    # With no reviews widget, the site needs no external resources or network APIs.
+    common = "default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; "
+    if not enable_reviews:
+        return common + "script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'"
+    return (common
+            + "script-src 'self' https://maps.googleapis.com/maps/ https://maps.gstatic.com/maps/; "
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+            "font-src 'self' https://fonts.gstatic.com; "
+            "img-src 'self' data: https://*.googleapis.com https://*.gstatic.com "
+            "https://*.google.com https://*.googleusercontent.com; "
+            "connect-src https://*.googleapis.com https://*.google.com https://*.gstatic.com; "
+            "frame-src https://*.google.com; worker-src blob:")
+
+
 def render_page(template, menu, *, maps_key="", place_id=""):
     validate_menu(menu)
     items = menu_items(menu)
@@ -317,6 +349,7 @@ def render_page(template, menu, *, maps_key="", place_id=""):
     template = template.replace("<!-- MAP_SCHEMA -->", json.dumps(map_url))
     template = template.replace("<!-- ORDER_LINK -->", order_url)
     replacements = {
+        "<!-- CONTENT_POLICY -->": content_policy(bool(panel)),
         "<!-- MENU_POPULAR -->": popular,
         "<!-- MENU_CONTENT -->": render_sections(menu),
         "<!-- MENU_SCHEMA -->": json.dumps(menu_schema(menu), ensure_ascii=False,
@@ -335,16 +368,35 @@ def render_page(template, menu, *, maps_key="", place_id=""):
     return template
 
 
+def public_assets(menu):
+    files = {
+        "style.css", "script.js", "404.html", "robots.txt", "sitemap.xml", "CNAME",
+        "fonts/dm-sans.woff2", "fonts/fraunces.woff2", "fonts/fraunces-italic.woff2",
+        "fonts/dm-sans-OFL.txt", "fonts/fraunces-OFL.txt",
+        "images/favicon.png", "images/logo.jpg", "images/noodle-house.jpg",
+        "images/noodleSoup.jpg", "images/noodles.svg",
+    }
+    for item in menu_items(menu):
+        image = item.get("image", {})
+        files.update(image[field] for field in ("src", "preview") if field in image)
+    return files
+
+
 def build():
-    menu = json.loads((ROOT / "menu.json").read_text(encoding="utf-8"))
+    menu = json.loads((ROOT / "menu.json").read_text(encoding="utf-8"),
+                      object_pairs_hook=unique_fields)
     template = (ROOT / "templates" / "index.html").read_text(encoding="utf-8")
     page = render_page(template, menu, maps_key=os.getenv("GOOGLE_MAPS_BROWSER_KEY"),
                        place_id=os.getenv("GOOGLE_PLACE_ID"))
+    # The deployment job starts from an empty directory. Only publish referenced assets.
+    require(not OUTPUT.is_symlink(), "Output must not be a symlink")
     OUTPUT.mkdir(exist_ok=True)
-    for filename in ("style.css", "script.js", "404.html", "robots.txt", "sitemap.xml", "CNAME"):
-        shutil.copy2(ROOT / filename, OUTPUT / filename)
-    shutil.copytree(ROOT / "fonts", OUTPUT / "fonts", dirs_exist_ok=True)
-    shutil.copytree(ROOT / "images", OUTPUT / "images", dirs_exist_ok=True)
+    require(not any(p.is_symlink() for p in OUTPUT.rglob("*")), "Symlink in build output")
+    for filename in sorted(public_assets(menu)):
+        require(regular_file(ROOT / filename), f"Missing or linked asset: {filename}")
+        destination = OUTPUT / filename
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / filename, destination)
     (OUTPUT / "index.html").write_text(page, encoding="utf-8")
     (OUTPUT / ".nojekyll").touch()
     print(f"Built {len(menu_items(menu))} menu items into {OUTPUT}")

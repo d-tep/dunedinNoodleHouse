@@ -114,6 +114,26 @@ class SEOTests(unittest.TestCase):
             if attrs.get("target") == "_blank":
                 self.assertIn("noopener", attrs.get("rel", "").split(), attrs["href"])
 
+    def test_static_site_blocks_inline_code_and_remote_submissions(self):
+        for page in (self.page, SEOPage((build.ROOT / "404.html").read_text(encoding="utf-8"))):
+            policies = [tag["content"] for tag in page.elements("meta")
+                        if tag.get("http-equiv") == "Content-Security-Policy"]
+            self.assertEqual(len(policies), 1)
+            directives = dict(d.strip().split(" ", 1) for d in policies[0].split(";"))
+            for key in ("default-src", "base-uri", "form-action"):
+                self.assertEqual(directives[key], "'none'")
+            for key in ("connect-src", "frame-src", "object-src"):
+                self.assertEqual(directives.get(key, directives["default-src"]), "'none'")
+            self.assertEqual(directives.get("script-src"), "'self'" if page is self.page else None)
+            self.assertEqual(directives["style-src"], "'self'")
+            self.assertTrue(all(form.get("method") == "dialog" for form in page.elements("form")))
+        self.assertEqual([s["src"] for s in self.page.elements("script") if "src" in s], ["script.js"])
+        self.assertEqual(len(self.page.elements("input")), 1)
+        search = self.page.elements("input")[0]
+        self.assertEqual(search["type"], "search")
+        self.assertTrue(0 < int(search["maxlength"]) <= 120)
+        self.assertNotIn("name", search)
+
     def test_images_have_alt_text_and_food_photos_stay_under_budget(self):
         for attrs in self.page.elements("img"):
             self.assertTrue(attrs.get("alt", "").strip(), attrs["src"])

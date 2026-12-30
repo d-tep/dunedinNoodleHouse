@@ -276,7 +276,10 @@ class MenuBuildTests(unittest.TestCase):
             self.assertIn("<gmp-place-" + element, page)
         self.assertIn("View on Google Maps", page)
         self.assertIn("https://policies.google.com/privacy", page)
-        self.assertNotIn("maps.googleapis.com", page)
+        # The opt-in CSP lists Maps, but loading the page must not request it.
+        self.assertNotIn("maps.googleapis.com", re.sub(
+            r'<meta http-equiv="Content-Security-Policy"[^>]*>', "", page))
+        self.assertIn("https://maps.googleapis.com/maps/", page)
 
     def test_optional_fields_can_be_omitted(self):
         self.featured.pop("description")
@@ -332,11 +335,28 @@ class MenuBuildTests(unittest.TestCase):
                     self.render()
 
     def test_missing_or_external_images_fail(self):
-        for src in ("images/missing.png", "../images/logo.jpg", "https://example.com/image.jpg", "."):
+        for src in ("images/missing.png", "../images/logo.jpg", "https://example.com/image.jpg",
+                    "images/noodles.svg", "images/../images/logo.jpg", "."):
             with self.subTest(src=src):
                 self.featured["image"]["src"] = src
                 with self.assertRaisesRegex(ValueError, "existing file inside images"):
                     self.render()
+
+    def test_rejects_symlinked_images_even_with_an_image_filename(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            (root / "images").mkdir()
+            (root / "draft.txt").write_text("private draft")
+            (root / "images/logo.jpg").symlink_to(root / "draft.txt")
+            with patch.object(build, "ROOT", root), self.assertRaisesRegex(ValueError, "image src"):
+                self.render()
+
+    def test_duplicate_json_fields_and_invisible_direction_overrides_fail(self):
+        with self.assertRaisesRegex(ValueError, "Duplicate JSON field"):
+            json.loads('{"amount":"12.00","amount":"15.00"}', object_pairs_hook=build.unique_fields)
+        self.featured["name"] = "Soup\u202e"
+        with self.assertRaisesRegex(ValueError, "control characters"):
+            self.render()
 
     def test_invalid_menu_shapes_fail_explicitly(self):
         for menu in ([], {}, {"sections": []}, {"sections": [None]}):
@@ -352,6 +372,11 @@ class MenuBuildTests(unittest.TestCase):
             self.assertEqual((destination / "CNAME").read_bytes(),
                              (build.ROOT / "CNAME").read_bytes())
             self.assertTrue((destination / "images" / "logo.jpg").is_file())
+            self.assertFalse((destination / "images" / "placeholder.png").exists())
+            for item in build.menu_items(self.current_menu):
+                for field in ("src", "preview"):
+                    if field in item.get("image", {}):
+                        self.assertTrue((destination / item["image"][field]).is_file())
             self.assertTrue((destination / "404.html").is_file())
             css = (destination / "style.css").read_text()
             for path in re.findall(r"url\(([^)]+)\)", css):
