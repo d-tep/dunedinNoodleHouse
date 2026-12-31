@@ -147,7 +147,12 @@
                 }
               ],
               "rating": "100% (7)",
-              "popular_order": 4
+              "popular_order": 4,
+              "image": {
+                "src": "images/wonton-noodle-soup.jpg",
+                "preview": "images/wonton-noodle-soup-640.jpg",
+                "alt": "Wonton noodle soup with spring onions and crispy garlic in clear broth"
+              }
             },
             {
               "id": "satay-wonton-noodle-soup",
@@ -426,7 +431,12 @@
                   "amount": "18.00"
                 }
               ],
-              "rating": "80% (10)"
+              "rating": "80% (10)",
+              "image": {
+                "src": "images/combination-chow-mein.jpg",
+                "preview": "images/combination-chow-mein-320.jpg",
+                "alt": "Combination chow mein with stir-fried egg noodles, broccoli, carrots and spring onions"
+              }
             },
             {
               "id": "tofu-chow-mein",
@@ -1005,7 +1015,12 @@
                   "amount": "18.00"
                 }
               ],
-              "rating": "95% (24)"
+              "rating": "95% (24)",
+              "image": {
+                "src": "images/combination-fried-rice.jpg",
+                "preview": "images/combination-fried-rice-320.jpg",
+                "alt": "Combination fried rice with peas, carrots, corn and chopped spring onions"
+              }
             },
             {
               "id": "roast-pork-fried-rice",
@@ -1136,7 +1151,12 @@
                   "amount": "8.00"
                 }
               ],
-              "rating": "88% (45)"
+              "rating": "88% (45)",
+              "image": {
+                "src": "images/spring-rolls.jpg",
+                "preview": "images/spring-rolls-320.jpg",
+                "alt": "Three golden spring rolls with sweet chilli dipping sauce"
+              }
             },
             {
               "id": "fried-wontons",
@@ -1172,7 +1192,12 @@
                   "amount": "8.00"
                 }
               ],
-              "rating": "94% (53)"
+              "rating": "94% (53)",
+              "image": {
+                "src": "images/spring-rolls.jpg",
+                "preview": "images/spring-rolls-320.jpg",
+                "alt": "Three vegetarian spring rolls with sweet chilli dipping sauce"
+              }
             },
             {
               "id": "large-curry-rice-rolls",
