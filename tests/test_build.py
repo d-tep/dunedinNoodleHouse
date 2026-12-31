@@ -259,7 +259,8 @@ class MenuBuildTests(unittest.TestCase):
         links = PageParser(page).links
         order = "https://www.ubereats.com/store-browse-uuid/12c7e7f9-e074-5a16-b707-0b609034ba55"
         self.assertEqual([link for link in links if "ubereats.com" in link], [order] * 3)
-        self.assertIn("In-store prices in NZD. Uber Eats prices differ.", page)
+        self.assertIn("Uber Eats prices differ.", page)
+        self.assertNotIn("In-store prices in NZD", page)
         self.assertIn("tel:+6434792235", links)
 
     def test_google_panel_requires_both_settings_and_keeps_maps_link(self):

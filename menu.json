@@ -62,7 +62,12 @@
                   "amount": "17.00"
                 }
               ],
-              "rating": "100% (12)"
+              "rating": "100% (12)",
+              "image": {
+                "src": "images/seafood-noodle-soup.jpg",
+                "preview": "images/seafood-noodle-soup-320.jpg",
+                "alt": "Seafood noodle soup with prawns, bean sprouts and sliced spring onions"
+              }
             },
             {
               "id": "satay-noodle-soup",
@@ -78,7 +83,12 @@
                   "amount": "16.00"
                 }
               ],
-              "rating": "84% (13)"
+              "rating": "84% (13)",
+              "image": {
+                "src": "images/satay-noodle-soup.jpg",
+                "preview": "images/satay-noodle-soup-320.jpg",
+                "alt": "Satay noodle soup with shredded meat, crispy garlic and spring onions in golden broth"
+              }
             },
             {
               "id": "tom-yum-noodle-soup",
@@ -94,7 +104,12 @@
                   "amount": "16.00"
                 }
               ],
-              "rating": "88% (17)"
+              "rating": "88% (17)",
+              "image": {
+                "src": "images/tom-yum-noodle-soup.jpg",
+                "preview": "images/tom-yum-noodle-soup-320.jpg",
+                "alt": "Tom Yum noodle soup with prawns, sliced mushrooms, tomato and fresh coriander"
+              }
             },
             {
               "id": "tofu-noodle-soup",
@@ -183,7 +198,12 @@
                   "amount": "16.00"
                 }
               ],
-              "rating": "85% (7)"
+              "rating": "85% (7)",
+              "image": {
+                "src": "images/combination-noodle-soup.jpg",
+                "preview": "images/combination-noodle-soup-320.jpg",
+                "alt": "Combination noodle soup with mixed meats, bean sprouts and spring onions in clear broth"
+              }
             },
             {
               "id": "seafood-deluxe-noodle-soup",
@@ -199,7 +219,12 @@
                   "amount": "18.00"
                 }
               ],
-              "rating": "83% (6)"
+              "rating": "83% (6)",
+              "image": {
+                "src": "images/seafood-noodle-soup.jpg",
+                "preview": "images/seafood-noodle-soup-320.jpg",
+                "alt": "Seafood deluxe noodle soup with mixed seafood and spring onions in clear broth"
+              }
             },
             {
               "id": "seafood-wonton-noodle-soup",
